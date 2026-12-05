@@ -1,3 +1,9 @@
+## [2.5.0](https://github.com/BIRDY141/Birdy-Patches/compare/v2.4.0...v2.5.0) (2026-12-05)
+
+### ✨ New Features
+
+* **gms:** change default patched package name to app.birdytv.android.youtube.tv and update README for v2.5.0 ([1a8528a](https://github.com/BIRDY141/Birdy-Patches/commit/1a8528af983fd1bf41156b561384cb7711985bed))
+
 ## [2.1.0](https://github.com/BIRDY141/Birdy-Patches/compare/v2.0.14...v2.1.0) (2026-12-05)
 
 ### ✨ New Features
