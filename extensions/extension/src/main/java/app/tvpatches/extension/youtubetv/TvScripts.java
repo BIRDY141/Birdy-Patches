@@ -53,8 +53,12 @@ public final class TvScripts {
                 PipHelper.setVideoPlaying("1".equals(message.substring(9).trim()));
             } else if (message.equals("@enterpip")) {
                 PipHelper.enterPipNow();
+            } else if (message.startsWith("@boost ")) {
+                AudioBoostHelper.setBoost("1".equals(message.substring(7).trim()));
             } else if (message.startsWith(NetBridge.REQUEST_PREFIX)) {
                 NetBridge.handle(message);
+            } else if (message.startsWith(NetBridge.TRANSLATE_PREFIX)) {
+                NetBridge.handleTranslate(message);
             } else {
                 Log.i(TAG, message);
             }
