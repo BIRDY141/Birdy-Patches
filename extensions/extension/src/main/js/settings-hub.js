@@ -288,7 +288,7 @@
             " display: flex; height: calc(100vh - 96px); box-sizing: border-box;" +
             " padding: 1.25rem 3.5rem 2rem; gap: 2.5rem; overflow: hidden; }" +
             ".birdy-yt-sidebar {" +
-            " position: relative; width: 320px; height: 100%; box-sizing: border-box; flex-shrink: 0;" +
+            " position: relative; width: 20rem; min-width: 20rem; flex: 0 0 20rem; height: 100%; box-sizing: border-box; flex-shrink: 0;" +
             " overflow: hidden; border-right: 1px solid rgba(255, 255, 255, 0.08);" +
             " padding: 0.25rem 1.5rem 2rem 0; }" +
             ".birdy-yt-sec {" +
@@ -297,8 +297,9 @@
             ".birdy-yt-cat {" +
             " display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1.25rem; border-radius: 18px;" +
             " font-size: 1.15rem; font-weight: 500; color: #b8b8b8; background: rgba(255, 255, 255, 0.05); margin-bottom: 8px; border: none; cursor: pointer; flex-shrink: 0; transition: background 0.12s, color 0.12s; }" +
-            ".birdy-yt-cat-icon { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }" +
-            ".birdy-yt-cat-icon svg { width: 20px; height: 20px; }" +
+            ".birdy-yt-cat-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }" +
+            ".birdy-yt-cat-icon { width: 1.4rem; height: 1.4rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }" +
+            ".birdy-yt-cat-icon svg { width: 1.25rem; height: 1.25rem; }" +
             ".birdy-yt-cat.active { background: rgba(255, 255, 255, 0.12); color: #ffffff; font-weight: 600; }" +
             ".birdy-yt-cat.birdy-focus { background: #ffffff !important; color: #0f0f0f !important; font-weight: 700 !important; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); transform: none !important; }" +
             ".birdy-yt-cat.birdy-focus svg { stroke: #0f0f0f !important; fill: none !important; }" +
@@ -486,6 +487,7 @@
                 iconWrap.appendChild(createSvgIcon(tab.icon));
 
                 var label = document.createElement("span");
+                label.className = "birdy-yt-cat-label";
                 label.textContent = t(tab.labelKey);
 
                 el.appendChild(iconWrap);
