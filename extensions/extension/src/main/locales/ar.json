@@ -217,5 +217,9 @@
   "player.show_sleep.summary": "إضافة زر مؤقت النوم في شريط تحكم المشغل (15 / 30 / 60 / 90 دقيقة)",
   "player.sleep_timer.off_toast": "مؤقت النوم: إيقاف",
   "player.sleep_timer.set": "مؤقت النوم: {minutes} دقيقة",
-  "player.sleep_timer.paused": "مؤقت النوم: تم إيقاف التشغيل"
+  "player.sleep_timer.paused": "مؤقت النوم: تم إيقاف التشغيل",
+  "video.seek_step.title": "مدة التقديم والترجيع",
+  "video.seek_step.summary": "تخصيص عدد الثواني التي يتخطاها زر اليمين واليسار أثناء مشاهدة الفيديو",
+  "video.seek_step.default": "تلقائي (يوتيوب)",
+  "video.seek_step.seconds": "{seconds} ثوانٍ"
 }

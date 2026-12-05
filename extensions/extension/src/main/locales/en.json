@@ -217,5 +217,9 @@
   "player.show_sleep.summary": "Add a Sleep Timer button to player controls (cycles 15 / 30 / 60 / 90 min)",
   "player.sleep_timer.off_toast": "Sleep timer: Off",
   "player.sleep_timer.set": "Sleep timer: {minutes} min",
-  "player.sleep_timer.paused": "Sleep timer: Playback paused"
+  "player.sleep_timer.paused": "Sleep timer: Playback paused",
+  "video.seek_step.title": "Seek step interval",
+  "video.seek_step.summary": "Customize how many seconds Left/Right skips while watching a video",
+  "video.seek_step.default": "Default (YouTube)",
+  "video.seek_step.seconds": "{seconds} seconds"
 }

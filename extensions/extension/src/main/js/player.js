@@ -571,6 +571,83 @@
     }
 
     var BG_PLAY_KEY = "yt.leanback.default::YOUTV_VIDEO_BACKGROUND_PLAY";
+    var SEEK_STEP_KEY = "yt.leanback.default::YOUTV_VIDEO_SEEK_STEP";
+
+    function readSeekStepSeconds() {
+        try {
+            var raw = localStorage.getItem(SEEK_STEP_KEY);
+            if (!raw) return 0;
+            var p = JSON.parse(raw);
+            var val = typeof p === "string" ? p : (p && typeof p.data === "string" ? p.data : "");
+            if (!val || val === "default") return 0;
+            var n = parseInt(val, 10);
+            return (n > 0 && n <= 120) ? n : 0;
+        } catch (e) { return 0; }
+    }
+
+    function formatSeekTimestamp(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var h = Math.floor(s / 3600);
+        var m = Math.floor((s % 3600) / 60);
+        var r = s % 60;
+        var mm = (h > 0 && m < 10) ? ("0" + m) : String(m);
+        var ss = r < 10 ? ("0" + r) : String(r);
+        return h > 0 ? (h + ":" + mm + ":" + ss) : (mm + ":" + ss);
+    }
+
+    function shouldInterceptSeek() {
+        if (typeof document === "undefined") return false;
+        if (document.querySelector(".birdy-yt-screen.show, .birdy-yt-dropdown-backdrop, .birdy-speed-backdrop")) return false;
+        var hash = (typeof location !== "undefined" && location.hash) ? location.hash : "";
+        if (/^#\/(shorts|browse|search|settings)/i.test(hash)) return false;
+        var active = document.activeElement;
+        if (active && active.closest) {
+            if (active.closest("[idomkey='progress-bar'], [idomkey='slider'], ytlr-progress-bar, ytlr-scrubber")) {
+                return true;
+            }
+            if (active.closest(
+                "ytlr-transport-controls, ytlr-button, ytlr-toggle-button-renderer, [role='button'], " +
+                "[role='menuitem'], [role='dialog'], ytlr-overlay-panel, ytlr-popup-container, " +
+                "ytlr-pivot, ytlr-shelf-renderer, ytlr-watch-metadata, ytlr-guide, ytlr-tile-renderer, input, textarea"
+            )) {
+                return false;
+            }
+        }
+        var tag = active && active.tagName ? active.tagName.toUpperCase() : "";
+        if (!active || tag === "BODY" || tag === "HTML" || tag === "VIDEO" ||
+            tag === "YTLR-WATCH-DEFAULT" || tag === "YTLR-PLAYER-OVERLAY" ||
+            (active.id && active.id === "movie_player")) {
+            return true;
+        }
+        return false;
+    }
+
+    if (typeof window !== "undefined" && !window.__birdySeekStepBound && typeof document !== "undefined" && typeof document.addEventListener === "function") {
+        window.__birdySeekStepBound = true;
+        document.addEventListener("keydown", function (e) {
+            var code = e.keyCode || e.which;
+            if (code !== 37 && code !== 39) return;
+            var step = readSeekStepSeconds();
+            if (!step) return;
+            if (!shouldInterceptSeek()) return;
+            var video = document.querySelector("video");
+            if (!video || !isFinite(video.duration) || video.duration <= 0) return;
+            var player = document.getElementById("movie_player") || document.querySelector(".html5-video-player");
+            var dir = code === 39 ? 1 : -1;
+            var current = (player && typeof player.getCurrentTime === "function") ? player.getCurrentTime() : video.currentTime;
+            var target = Math.max(0, Math.min(video.duration, current + dir * step));
+            if (e.preventDefault) e.preventDefault();
+            if (e.stopPropagation) e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            try {
+                if (player && typeof player.seekTo === "function") player.seekTo(target, true);
+                else video.currentTime = target;
+            } catch (err) {
+                try { video.currentTime = target; } catch (e2) {}
+            }
+            showPlayerToast((dir > 0 ? "+" : "-") + step + "s  (" + formatSeekTimestamp(target) + ")");
+        }, true);
+    }
     var backgroundPlayReported = null;
     function readBgPlayEnabled() {
         try {

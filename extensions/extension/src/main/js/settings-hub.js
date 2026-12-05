@@ -125,6 +125,16 @@
         ];
     }
 
+    function seekStepOptionsList() {
+        return [
+            { id: "default", text: t("video.seek_step.default") },
+            { id: "5", text: t("video.seek_step.seconds", { seconds: "5" }) },
+            { id: "10", text: t("video.seek_step.seconds", { seconds: "10" }) },
+            { id: "15", text: t("video.seek_step.seconds", { seconds: "15" }) },
+            { id: "30", text: t("video.seek_step.seconds", { seconds: "30" }) }
+        ];
+    }
+
     function languageOptionsList() {
         return [
             { id: "auto", text: t("about.language.auto") },
@@ -770,6 +780,15 @@
                 null,
                 function (val) {
                     if (window.youtv) youtv.report("@bgplay " + (val ? "1" : "0"));
+                }
+            ));
+            appendRow(frag, createDropdownRow(
+                t("video.seek_step.title"),
+                t("video.seek_step.summary"),
+                seekStepOptionsList(),
+                getString("YOUTV_VIDEO_SEEK_STEP", "default"),
+                function (id) {
+                    setString("YOUTV_VIDEO_SEEK_STEP", id);
                 }
             ));
         } else if (activeTabKey === "shorts") {
