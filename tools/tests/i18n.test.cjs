@@ -449,6 +449,7 @@ test('full runtime keeps native switches and player output equivalent with share
         assert.deepEqual(JSON.parse(b),JSON.parse(a),'mask '+mask);
     }
     const diagnostic=page('es','en',true);
+    diagnostic.localStorage.setItem('yt.leanback.default::YOUTV_SHORTS','{"data":true}');
     diagnostic.payload=JSON.stringify(input);vm.runInContext('JSON.parse(payload)',diagnostic);
     const snap=diagnostic.youtv.performanceSnapshot();assert.equal(snap.treeFilters.walks,1);assert.equal(snap.treeFilters.rules,3);
 });
