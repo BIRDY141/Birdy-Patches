@@ -221,5 +221,10 @@
   "video.seek_step.title": "Intervalle de saut (avance/retour)",
   "video.seek_step.summary": "Personnalise le nombre de secondes sautées avec Gauche/Droite pendant une vidéo",
   "video.seek_step.default": "Par défaut (YouTube)",
-  "video.seek_step.seconds": "{seconds} secondes"
+  "video.seek_step.seconds": "{seconds} secondes",
+  "hub.sec.playback": "Lecture et qualité",
+  "hub.sec.audio_captions": "Audio, titres et sous-titres",
+  "hub.sec.extra_buttons": "Boutons supplémentaires",
+  "hub.sec.overlays": "Superpositions du lecteur",
+  "hub.sec.hide_buttons": "Masquer les boutons de commande"
 }

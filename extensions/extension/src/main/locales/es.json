@@ -221,5 +221,10 @@
   "video.seek_step.title": "Intervalo de salto al avanzar/retroceder",
   "video.seek_step.summary": "Personaliza cuántos segundos salta Izquierda/Derecha al ver un video",
   "video.seek_step.default": "Por defecto (YouTube)",
-  "video.seek_step.seconds": "{seconds} segundos"
+  "video.seek_step.seconds": "{seconds} segundos",
+  "hub.sec.playback": "Reproducción y calidad",
+  "hub.sec.audio_captions": "Audio, títulos y subtítulos",
+  "hub.sec.extra_buttons": "Botones adicionales",
+  "hub.sec.overlays": "Superposiciones del reproductor",
+  "hub.sec.hide_buttons": "Ocultar botones de control"
 }

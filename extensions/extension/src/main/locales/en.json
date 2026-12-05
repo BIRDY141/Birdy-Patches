@@ -221,5 +221,10 @@
   "video.seek_step.title": "Seek step interval",
   "video.seek_step.summary": "Customize how many seconds Left/Right skips while watching a video",
   "video.seek_step.default": "Default (YouTube)",
-  "video.seek_step.seconds": "{seconds} seconds"
+  "video.seek_step.seconds": "{seconds} seconds",
+  "hub.sec.playback": "Playback & Quality",
+  "hub.sec.audio_captions": "Audio, Titles & Captions",
+  "hub.sec.extra_buttons": "Extra Player Buttons",
+  "hub.sec.overlays": "Player Overlays",
+  "hub.sec.hide_buttons": "Hide Control Buttons"
 }

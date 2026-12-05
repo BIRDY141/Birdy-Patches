@@ -221,5 +221,10 @@
   "video.seek_step.title": "مدة التقديم والترجيع",
   "video.seek_step.summary": "تخصيص عدد الثواني التي يتخطاها زر اليمين واليسار أثناء مشاهدة الفيديو",
   "video.seek_step.default": "تلقائي (يوتيوب)",
-  "video.seek_step.seconds": "{seconds} ثوانٍ"
+  "video.seek_step.seconds": "{seconds} ثوانٍ",
+  "hub.sec.playback": "التشغيل والجودة",
+  "hub.sec.audio_captions": "الصوت والعناوين والترجمة",
+  "hub.sec.extra_buttons": "أزرار المشغل الإضافية",
+  "hub.sec.overlays": "عناصر شاشة المشغل",
+  "hub.sec.hide_buttons": "إخفاء أزرار التحكم"
 }

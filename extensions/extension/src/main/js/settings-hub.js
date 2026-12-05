@@ -19,7 +19,19 @@
         { key: "filler", titleKey: "sponsor.filler.title", color: "#9C27B0" }
     ];
 
-    var PLAYER_BUTTONS = [
+    var PLAYER_EXTRA_BUTTONS = [
+        { key: "show_pip", titleKey: "player.show_pip.title", summaryKey: "player.show_pip.summary", defaultVal: false },
+        { key: "show_boost", titleKey: "player.show_boost.title", summaryKey: "player.show_boost.summary", defaultVal: false },
+        { key: "show_sleep", titleKey: "player.show_sleep.title", summaryKey: "player.show_sleep.summary", defaultVal: false }
+    ];
+
+    var PLAYER_OVERLAY_TOGGLES = [
+        { key: "hide_endscreen", titleKey: "player.hide_endscreen.title", summaryKey: "player.hide_endscreen.summary", defaultVal: false },
+        { key: "hide_watermark", titleKey: "player.hide_watermark.title", summaryKey: "player.hide_watermark.summary", defaultVal: false },
+        { key: "related", titleKey: "player.related.title", summaryKey: "player.related.summary", defaultVal: false }
+    ];
+
+    var PLAYER_HIDE_BUTTONS = [
         { key: "channel", titleKey: "player.channel.title" },
         { key: "description", titleKey: "player.description.title" },
         { key: "subscribe", titleKey: "player.subscribe.title" },
@@ -30,13 +42,7 @@
         { key: "save", titleKey: "player.save.title" },
         { key: "thanks", titleKey: "player.thanks.title" },
         { key: "report", titleKey: "player.report.title" },
-        { key: "stats", titleKey: "player.stats.title" },
-        { key: "related", titleKey: "player.related.title", summaryKey: "player.related.summary" },
-        { key: "show_pip", titleKey: "player.show_pip.title", summaryKey: "player.show_pip.summary", defaultVal: false },
-        { key: "show_boost", titleKey: "player.show_boost.title", summaryKey: "player.show_boost.summary", defaultVal: false },
-        { key: "show_sleep", titleKey: "player.show_sleep.title", summaryKey: "player.show_sleep.summary", defaultVal: false },
-        { key: "hide_endscreen", titleKey: "player.hide_endscreen.title", summaryKey: "player.hide_endscreen.summary", defaultVal: false },
-        { key: "hide_watermark", titleKey: "player.hide_watermark.title", summaryKey: "player.hide_watermark.summary", defaultVal: false }
+        { key: "stats", titleKey: "player.stats.title" }
     ];
 
     var TOPIC_TABS = [
@@ -335,6 +341,9 @@
             " transition: transform 140ms ease-out; }" +
             ".birdy-yt-cat-header {" +
             " font-size: 1.6rem; font-weight: 700; color: #ffffff; margin: 0 0 0.75rem; padding: 0 0.25rem; flex-shrink: 0; }" +
+            ".birdy-yt-subsec {" +
+            " font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;" +
+            " color: rgba(255, 255, 255, 0.45); padding: 0.75rem 0.5rem 0.2rem; flex-shrink: 0; }" +
             ".birdy-yt-restart-banner {" +
             " margin: 0 0 0.6rem; padding: 0.85rem 1.25rem; border-radius: 16px;" +
             " background: rgba(62, 166, 255, 0.12); border: 1px solid rgba(62, 166, 255, 0.4);" +
@@ -672,6 +681,27 @@
         } else if (activeTabKey === "player") {
             var playerEnabled = getBool("YOUTV_PLAYER", true);
             var playerChildRows = [];
+            function appendSubsec(label) {
+                var sec = document.createElement("div");
+                sec.className = "birdy-yt-subsec";
+                sec.textContent = label;
+                frag.appendChild(sec);
+            }
+            function appendPlayerGroup(list) {
+                for (var idx = 0; idx < list.length; idx++) {
+                    var btn = list[idx];
+                    var pRow = createToggleRow(
+                        t(btn.titleKey),
+                        btn.summaryKey ? t(btn.summaryKey) : "",
+                        "YOUTV_PLAYER_" + btn.key.toUpperCase(),
+                        btn.defaultVal !== undefined ? btn.defaultVal : false,
+                        !!btn.needsRestart
+                    );
+                    setRowDisabled(pRow, !playerEnabled);
+                    playerChildRows.push(pRow);
+                    appendRow(frag, pRow);
+                }
+            }
             appendRow(frag, createToggleRow(
                 t("feature.player.name"),
                 t("feature.player.summary"),
@@ -683,20 +713,17 @@
                     for (var p = 0; p < playerChildRows.length; p++) setRowDisabled(playerChildRows[p], !val);
                 }
             ));
-            for (var k = 0; k < PLAYER_BUTTONS.length; k++) {
-                var btn = PLAYER_BUTTONS[k];
-                var pRow = createToggleRow(
-                    t(btn.titleKey),
-                    btn.summaryKey ? t(btn.summaryKey) : "",
-                    "YOUTV_PLAYER_" + btn.key.toUpperCase(),
-                    btn.defaultVal !== undefined ? btn.defaultVal : false,
-                    !!btn.needsRestart
-                );
-                setRowDisabled(pRow, !playerEnabled);
-                playerChildRows.push(pRow);
-                appendRow(frag, pRow);
-            }
+            appendSubsec(t("hub.sec.extra_buttons"));
+            appendPlayerGroup(PLAYER_EXTRA_BUTTONS);
+            appendSubsec(t("hub.sec.overlays"));
+            appendPlayerGroup(PLAYER_OVERLAY_TOGGLES);
+            appendSubsec(t("hub.sec.hide_buttons"));
+            appendPlayerGroup(PLAYER_HIDE_BUTTONS);
         } else if (activeTabKey === "video") {
+            var vSec1 = document.createElement("div");
+            vSec1.className = "birdy-yt-subsec";
+            vSec1.textContent = t("hub.sec.playback");
+            frag.appendChild(vSec1);
             appendRow(frag, createDropdownRow(
                 t("video.quality.title"),
                 t("video.quality.summary"),
@@ -706,6 +733,21 @@
                     setString("YOUTV_QUALITY_VIDEO", id);
                     if (typeof window.birdyApplyQuality === "function") window.birdyApplyQuality();
                 }
+            ));
+            appendRow(frag, createDropdownRow(
+                t("video.codec.title"),
+                t("video.codec.summary"),
+                codecOptionsList(),
+                getString("YOUTV_VIDEO_CODEC", "auto"),
+                function (id) {
+                    setString("YOUTV_VIDEO_CODEC", id);
+                }
+            ));
+            appendRow(frag, createToggleRow(
+                t("video.disable_hdr.title"),
+                t("video.disable_hdr.summary"),
+                "YOUTV_VIDEO_DISABLE_HDR",
+                false
             ));
             appendRow(frag, createDropdownRow(
                 t("video.speed.title"),
@@ -724,6 +766,47 @@
                 true
             ));
             appendRow(frag, createDropdownRow(
+                t("video.seek_step.title"),
+                t("video.seek_step.summary"),
+                seekStepOptionsList(),
+                getString("YOUTV_VIDEO_SEEK_STEP", "default"),
+                function (id) {
+                    setString("YOUTV_VIDEO_SEEK_STEP", id);
+                }
+            ));
+            appendRow(frag, createToggleRow(
+                t("player.background_play.title"),
+                t("player.background_play.summary"),
+                "YOUTV_VIDEO_BACKGROUND_PLAY",
+                false,
+                true,
+                null,
+                function (val) {
+                    if (window.youtv) youtv.report("@bgplay " + (val ? "1" : "0"));
+                }
+            ));
+            var vSec2 = document.createElement("div");
+            vSec2.className = "birdy-yt-subsec";
+            vSec2.textContent = t("hub.sec.audio_captions");
+            frag.appendChild(vSec2);
+            appendRow(frag, createToggleRow(
+                t("video.original_audio.title"),
+                t("video.original_audio.summary"),
+                "YOUTV_VIDEO_ORIGINAL_AUDIO",
+                false,
+                false,
+                null,
+                function () {
+                    if (typeof window.birdyApplyQuality === "function") window.birdyApplyQuality();
+                }
+            ));
+            appendRow(frag, createToggleRow(
+                t("video.original_title.title"),
+                t("video.original_title.summary"),
+                "YOUTV_VIDEO_ORIGINAL_TITLE",
+                false
+            ));
+            appendRow(frag, createDropdownRow(
                 t("captions.default.title"),
                 t("captions.default.summary"),
                 captionOptionsList(),
@@ -739,58 +822,6 @@
                 "YOUTV_VIDEO_MORE_AUTO_TRANSLATE",
                 false
             ));
-            appendRow(frag, createToggleRow(
-                t("video.original_title.title"),
-                t("video.original_title.summary"),
-                "YOUTV_VIDEO_ORIGINAL_TITLE",
-                false
-            ));
-            appendRow(frag, createToggleRow(
-                t("video.original_audio.title"),
-                t("video.original_audio.summary"),
-                "YOUTV_VIDEO_ORIGINAL_AUDIO",
-                false,
-                false,
-                null,
-                function () {
-                    if (typeof window.birdyApplyQuality === "function") window.birdyApplyQuality();
-                }
-            ));
-            appendRow(frag, createToggleRow(
-                t("video.disable_hdr.title"),
-                t("video.disable_hdr.summary"),
-                "YOUTV_VIDEO_DISABLE_HDR",
-                false
-            ));
-            appendRow(frag, createDropdownRow(
-                t("video.codec.title"),
-                t("video.codec.summary"),
-                codecOptionsList(),
-                getString("YOUTV_VIDEO_CODEC", "auto"),
-                function (id) {
-                    setString("YOUTV_VIDEO_CODEC", id);
-                }
-            ));
-            appendRow(frag, createToggleRow(
-                t("player.background_play.title"),
-                t("player.background_play.summary"),
-                "YOUTV_VIDEO_BACKGROUND_PLAY",
-                false,
-                true,
-                null,
-                function (val) {
-                    if (window.youtv) youtv.report("@bgplay " + (val ? "1" : "0"));
-                }
-            ));
-            appendRow(frag, createDropdownRow(
-                t("video.seek_step.title"),
-                t("video.seek_step.summary"),
-                seekStepOptionsList(),
-                getString("YOUTV_VIDEO_SEEK_STEP", "default"),
-                function (id) {
-                    setString("YOUTV_VIDEO_SEEK_STEP", id);
-                }
-            ));
         } else if (activeTabKey === "shorts") {
             appendRow(frag, createToggleRow(
                 t("feature.shorts.name"),
@@ -799,6 +830,10 @@
                 false,
                 true
             ));
+            var sSec1 = document.createElement("div");
+            sSec1.className = "birdy-yt-subsec";
+            sSec1.textContent = t("hub.sec.playback");
+            frag.appendChild(sSec1);
             appendRow(frag, createDropdownRow(
                 t("shorts.quality.title"),
                 t("shorts.quality.summary"),
@@ -825,6 +860,27 @@
                 "YOUTV_SHORTS_CUSTOM_SPEED",
                 true
             ));
+            var sSec2 = document.createElement("div");
+            sSec2.className = "birdy-yt-subsec";
+            sSec2.textContent = t("hub.sec.audio_captions");
+            frag.appendChild(sSec2);
+            appendRow(frag, createToggleRow(
+                t("video.original_audio.title"),
+                t("video.original_audio.summary"),
+                "YOUTV_SHORTS_ORIGINAL_AUDIO",
+                false,
+                false,
+                null,
+                function () {
+                    if (typeof window.birdyApplyQuality === "function") window.birdyApplyQuality();
+                }
+            ));
+            appendRow(frag, createToggleRow(
+                t("shorts.original_title.title"),
+                t("shorts.original_title.summary"),
+                "YOUTV_SHORTS_ORIGINAL_TITLE",
+                false
+            ));
             appendRow(frag, createDropdownRow(
                 t("captions.default.title"),
                 t("captions.default.summary"),
@@ -840,23 +896,6 @@
                 t("captions.more_translate.summary"),
                 "YOUTV_SHORTS_MORE_AUTO_TRANSLATE",
                 false
-            ));
-            appendRow(frag, createToggleRow(
-                t("shorts.original_title.title"),
-                t("shorts.original_title.summary"),
-                "YOUTV_SHORTS_ORIGINAL_TITLE",
-                false
-            ));
-            appendRow(frag, createToggleRow(
-                t("video.original_audio.title"),
-                t("video.original_audio.summary"),
-                "YOUTV_SHORTS_ORIGINAL_AUDIO",
-                false,
-                false,
-                null,
-                function () {
-                    if (typeof window.birdyApplyQuality === "function") window.birdyApplyQuality();
-                }
             ));
         } else if (activeTabKey === "ui_tweaks") {
             var topicsEnabled = getBool("YOUTV_TOPICS", false);
@@ -911,10 +950,10 @@
             ));
             var daDefs = [
                 [t("dearrow.titles.title"), t("dearrow.titles.summary"), "YOUTV_DEARROW_TITLES", true],
-                [t("dearrow.thumbnails.title"), t("dearrow.thumbnails.summary"), "YOUTV_DEARROW_THUMBNAILS", true],
                 [t("dearrow.show_title_icon.title"), t("dearrow.show_title_icon.summary"), "YOUTV_DEARROW_SHOW_TITLE_ICON", true],
-                [t("dearrow.show_thumb_icon.title"), t("dearrow.show_thumb_icon.summary"), "YOUTV_DEARROW_SHOW_THUMB_ICON", true],
-                [t("dearrow.cleanup_titles.title"), t("dearrow.cleanup_titles.summary"), "YOUTV_DEARROW_CLEANUP_TITLES", false]
+                [t("dearrow.cleanup_titles.title"), t("dearrow.cleanup_titles.summary"), "YOUTV_DEARROW_CLEANUP_TITLES", false],
+                [t("dearrow.thumbnails.title"), t("dearrow.thumbnails.summary"), "YOUTV_DEARROW_THUMBNAILS", true],
+                [t("dearrow.show_thumb_icon.title"), t("dearrow.show_thumb_icon.summary"), "YOUTV_DEARROW_SHOW_THUMB_ICON", true]
             ];
             for (var da = 0; da < daDefs.length; da++) {
                 var daRow = createToggleRow(daDefs[da][0], daDefs[da][1], daDefs[da][2], daDefs[da][3]);
