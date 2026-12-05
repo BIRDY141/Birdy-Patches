@@ -9,7 +9,7 @@ Unofficial patches for **YouTube on Android TV** (`com.google.android.youtube.tv
 Built upon **Faro Patches** (`FaroTV`) with additional features, UI overhaul, and customizations.  
 *Birdy Patches is an independent community project and is not affiliated with Google, YouTube, or the Morphe project.*
 
-Tested and confirmed working on **YouTube TV 8.02.300 (armeabi-v7a)** and **7.32.300**.
+Tested and confirmed working on **YouTube TV 8.03.302**, **8.02.300 (armeabi-v7a)**, and **7.32.300**.
 
 ## 📦 How to Use in Morphe Manager
 

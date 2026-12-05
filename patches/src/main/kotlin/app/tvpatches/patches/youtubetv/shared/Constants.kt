@@ -33,7 +33,9 @@ internal object Constants {
             // Tested on two Android TVs (versionCode 732300320).
             AppTarget(version = "7.32.300", minSdk = 24),
             // Original Google APK verified; patching and LX352 playback/settings tests passed.
-            AppTarget(version = "8.02.300", minSdk = 24)
+            AppTarget(version = "8.02.300", minSdk = 24),
+            // Latest YouTube for Android TV release.
+            AppTarget(version = "8.03.302", minSdk = 24)
         )
     )
 }
