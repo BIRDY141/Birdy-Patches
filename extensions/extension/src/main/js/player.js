@@ -515,4 +515,80 @@
             }
         }, 1000);
     }
+
+    // Background play: reload video at current position when Android recreates the video surface
+    window.birdyBackgroundPlayResume = function () {
+        try {
+            var player = document.getElementById("movie_player") || document.querySelector(".html5-video-player");
+            if (!player || typeof player.loadVideoById !== "function" || typeof player.getVideoData !== "function") {
+                youtv.report("bgplay: no player to reload");
+                return;
+            }
+            var data = player.getVideoData() || {};
+            if (!data.video_id) return;
+            var video = document.querySelector("video");
+            var paused = !window.__birdyBackgroundActive && !!(video && video.paused);
+            var start = typeof player.getCurrentTime === "function" ? player.getCurrentTime() : 0;
+            var isLive = !!data.isLive;
+            player.loadVideoById(isLive ? { videoId: data.video_id } : { videoId: data.video_id, startSeconds: start });
+            if (paused && typeof player.pauseVideo === "function") {
+                setTimeout(function () { player.pauseVideo(); }, 500);
+            }
+            youtv.report("bgplay: reloaded " + data.video_id + " at " + Math.round(start) + "s");
+        } catch (e) {
+            youtv.report("bgplay: reload failed: " + e);
+        }
+    };
+
+    // Background play: keep page appearing visible/focused while active in the background
+    if (typeof window !== "undefined" && !window.birdyBackgroundPlaySetActive) {
+        var docProto = typeof Document !== "undefined" ? Document.prototype : null;
+        var origVis = {};
+        if (docProto) ["visibilityState", "hidden", "webkitVisibilityState", "webkitHidden"].forEach(function (name) {
+            var d = Object.getOwnPropertyDescriptor(docProto, name);
+            if (!d || !d.get) return;
+            origVis[name] = d.get;
+            try {
+                Object.defineProperty(document, name, {
+                    configurable: true,
+                    get: function () {
+                        if (window.__birdyBackgroundActive) return /State$/.test(name) ? "visible" : false;
+                        return origVis[name].call(document);
+                    }
+                });
+            } catch (e) {}
+        });
+        ["visibilitychange", "webkitvisibilitychange", "blur", "pagehide", "freeze"].forEach(function (type) {
+            var block = function (e) { if (window.__birdyBackgroundActive) e.stopImmediatePropagation(); };
+            try {
+                document.addEventListener(type, block, true);
+                window.addEventListener(type, block, true);
+            } catch (e) {}
+        });
+        window.birdyBackgroundPlaySetActive = function (active) {
+            window.__birdyBackgroundActive = !!active;
+        };
+    }
+
+    var BG_PLAY_KEY = "yt.leanback.default::YOUTV_VIDEO_BACKGROUND_PLAY";
+    var backgroundPlayReported = null;
+    function readBgPlayEnabled() {
+        try {
+            var raw = localStorage.getItem(BG_PLAY_KEY);
+            if (!raw) return false;
+            var p = JSON.parse(raw);
+            return p === true || (p && p.data === true);
+        } catch (e) { return false; }
+    }
+    function syncBgPlaySetting() {
+        var bgOn = readBgPlayEnabled();
+        if (bgOn !== backgroundPlayReported) {
+            backgroundPlayReported = bgOn;
+            youtv.report("@bgplay " + (bgOn ? "1" : "0"));
+        }
+    }
+    if (typeof window !== "undefined" && !window.__birdyBackgroundPlayTimer && typeof setInterval === "function") {
+        syncBgPlaySetting();
+        window.__birdyBackgroundPlayTimer = setInterval(syncBgPlaySetting, 1000);
+    }
 })();

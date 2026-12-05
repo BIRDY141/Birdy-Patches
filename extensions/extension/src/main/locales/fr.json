@@ -59,6 +59,8 @@
   "player.related.summary": "Masque la rangée de vidéos sous le lecteur",
   "player.show_pip.title": "Afficher le bouton Image dans l’image (PiP)",
   "player.show_pip.summary": "Ajoute un bouton PiP à la barre de commandes du lecteur",
+  "player.background_play.title": "Lecture en arrière-plan",
+  "player.background_play.summary": "Continue la lecture audio lorsque vous quittez l’application pendant une vidéo. Redémarrez l’app après l’activation.",
   "sponsor.prompt_all.title": "Demander avant d’ignorer tous les segments",
   "sponsor.prompt_all.summary": "Propose d’appuyer sur OK pour ignorer un segment, au lieu de l’ignorer automatiquement",
   "sponsor.prompt.action": "Appuyez sur OK pour ignorer : ",

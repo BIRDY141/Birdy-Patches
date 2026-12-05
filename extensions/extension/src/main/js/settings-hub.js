@@ -679,7 +679,8 @@
                     t(btn.titleKey),
                     btn.summaryKey ? t(btn.summaryKey) : "",
                     "YOUTV_PLAYER_" + btn.key.toUpperCase(),
-                    btn.defaultVal !== undefined ? btn.defaultVal : false
+                    btn.defaultVal !== undefined ? btn.defaultVal : false,
+                    !!btn.needsRestart
                 );
                 setRowDisabled(pRow, !playerEnabled);
                 playerChildRows.push(pRow);
@@ -758,6 +759,17 @@
                 getString("YOUTV_VIDEO_CODEC", "auto"),
                 function (id) {
                     setString("YOUTV_VIDEO_CODEC", id);
+                }
+            ));
+            appendRow(frag, createToggleRow(
+                t("player.background_play.title"),
+                t("player.background_play.summary"),
+                "YOUTV_VIDEO_BACKGROUND_PLAY",
+                false,
+                true,
+                null,
+                function (val) {
+                    if (window.youtv) youtv.report("@bgplay " + (val ? "1" : "0"));
                 }
             ));
         } else if (activeTabKey === "shorts") {
