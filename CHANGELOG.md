@@ -1,3 +1,9 @@
+## [2.0.14](https://github.com/BIRDY141/Birdy-Patches/compare/v2.0.13...v2.0.14) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **settings:** size the hub sidebar in rem so it keeps its width on YouTube TV ([#3](https://github.com/BIRDY141/Birdy-Patches/issues/3)) ([44d2357](https://github.com/BIRDY141/Birdy-Patches/commit/44d23571cff9a31019deaa9ceb039da5140f1cb8))
+
 ## [2.0.13](https://github.com/BIRDY141/Birdy-Patches/compare/v2.0.12...v2.0.13) (2026-11-28)
 
 ### 🐛 Bug Fixes
