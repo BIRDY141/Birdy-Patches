@@ -8,7 +8,7 @@ internal object Constants {
     const val YOUTUBE_TV_PACKAGE_NAME = "com.google.android.youtube.tv"
 
     // Package name used when the app is cloned to run with MicroG-RE (GmsCore).
-    const val PATCHED_YOUTUBE_TV_PACKAGE_NAME = "app.tvpatches.android.youtube.tv"
+    const val PATCHED_YOUTUBE_TV_PACKAGE_NAME = "app.birdytv.android.youtube.tv"
 
     // SHA-1 of the original signing certificate (CN=ytandroidtv, O=Google Inc.).
     // This is the value GmsCore support needs as "spoofedPackageSignature".
