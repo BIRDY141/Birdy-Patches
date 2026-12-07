@@ -140,7 +140,7 @@ fun gmsCoreSupportPatch(
     name = "GmsCore support",
     description = "Redirects the app's Google Play Services calls to GmsCore (MicroG-RE) and prompts to install MicroG-RE if missing. " +
             "Optional: without this patch, Change package name still prevents Google Play Services crashes so you can sign in via QR code with no MicroG popup.",
-    default = true,
+    default = false,
 ) {
     dependsOn(
         cloneAppPatch,
