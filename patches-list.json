@@ -17,7 +17,7 @@
           "signatures": [
             "21199d112cece428c82cb0df221da24ff8674c7a982a83a17a970eec43305b4a"
           ],
-          "formFactor": "MOBILE",
+          "formFactor": "TV",
           "targets": [
             {
               "version": "7.32.300",
