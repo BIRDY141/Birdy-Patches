@@ -13,6 +13,8 @@ import app.tvpatches.patches.youtubetv.misc.gms.CobaltActivityOnCreateFingerprin
 import app.tvpatches.patches.youtubetv.misc.gms.youtubeTvExtensionPatch
 import app.tvpatches.patches.youtubetv.shared.Constants.COMPATIBILITY_YOUTUBE_TV
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 
 private const val DEFAULT_APP_NAME = "BirdyTV"
 
@@ -41,24 +43,58 @@ internal object HideSplashScreenFingerprint : Fingerprint(
 private fun appName(): String =
     (customBrandingPatch.options["appName"].value as String?)?.trim()?.ifEmpty { null } ?: DEFAULT_APP_NAME
 
+private fun resolveLocalImageFile(rawPath: String): File? {
+    val cleaned = rawPath.removePrefix("file://").trim()
+    val candidates = listOf(
+        File(cleaned),
+        File("/storage/emulated/0/" + cleaned.removePrefix("/")),
+        File("/sdcard/" + cleaned.removePrefix("/")),
+    )
+    return candidates.firstOrNull { it.exists() && it.isFile }
+}
+
 private fun readCustomPng(optionKey: String): ByteArray? {
-    val rawPath = (customBrandingPatch.options[optionKey].value as String?)
+    val raw = (customBrandingPatch.options[optionKey].value as String?)
         ?.trim()
         ?.trim('"', '\'')
         ?.ifEmpty { null }
         ?: return null
-    val file = File(rawPath)
-    if (!file.exists() || !file.isFile) {
-        throw IllegalArgumentException("Custom branding PNG not found for '$optionKey': $rawPath")
+
+    val bytes = if (raw.startsWith("http://", ignoreCase = true) || raw.startsWith("https://", ignoreCase = true)) {
+        val conn = (URL(raw).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 15_000
+            instanceFollowRedirects = true
+            setRequestProperty("User-Agent", "BirdyTV-Patches/1.0")
+        }
+        try {
+            val code = conn.responseCode
+            if (code !in 200..299) {
+                throw IllegalArgumentException("Failed to download '$optionKey' PNG (HTTP $code): $raw")
+            }
+            conn.inputStream.use { it.readBytes() }
+        } finally {
+            conn.disconnect()
+        }
+    } else {
+        val file = resolveLocalImageFile(raw)
+            ?: throw IllegalArgumentException(
+                "Custom branding PNG not found for '$optionKey': $raw. " +
+                    "Use a full path like /storage/emulated/0/Download/image.png or a direct https:// PNG URL."
+            )
+        file.readBytes()
     }
-    val bytes = file.readBytes()
+
     val isPng = bytes.size >= 8 &&
         bytes[0] == 0x89.toByte() &&
         bytes[1] == 0x50.toByte() &&
         bytes[2] == 0x4E.toByte() &&
         bytes[3] == 0x47.toByte()
     if (!isPng) {
-        throw IllegalArgumentException("Custom branding file for '$optionKey' is not a valid PNG: $rawPath")
+        throw IllegalArgumentException(
+            "Custom branding image for '$optionKey' is not a valid .png file: $raw. " +
+                "Please convert the image to PNG first."
+        )
     }
     return bytes
 }
@@ -144,6 +180,11 @@ private val brandingResourcePatch = resourcePatch {
             ?: object {}.javaClass.classLoader.getResourceAsStream("youtubetv/branding/mipmap-xhdpi/ic_launcher.png")
                 ?.use { it.readBytes() }
 
+        // Write xhdpi banner alias too so Android TV launchers render custom banners at native scale
+        val xhdpiBanner = resourceFile("res/drawable-xhdpi/birdy_red_banner.png", true)
+        xhdpiBanner.parentFile.mkdirs()
+        xhdpiBanner.writeBytes(bannerBytes)
+
         // Overwrite stock Android TV banner (320x180) obfuscated as res/dN.png in stock APK
         listOf("res/dN.png", "res/drawable/dN.png", "res/drawable-xhdpi/dN.png").forEach { path ->
             try {
@@ -209,16 +250,16 @@ val customBrandingPatch = bytecodePatch(
     stringOption(
         key = "customIcon",
         default = "",
-        title = "Custom app icon (PNG path)",
-        description = "Path to a local .png image to use as the app launcher icon. Leave blank to keep the default BirdyTV icon.",
+        title = "Custom app icon (PNG)",
+        description = "Optional. Enter a local .png path (e.g. /storage/emulated/0/Download/icon.png) or a direct https:// PNG URL. Recommended: square 512x512 .png. Leave blank to keep the default BirdyTV icon.",
         required = false,
     )
 
     stringOption(
         key = "customBanner",
         default = "",
-        title = "Custom TV banner (PNG path)",
-        description = "Path to a local .png image (recommended 320x180) to use as the Android TV launcher banner. Leave blank to keep the default BirdyTV banner.",
+        title = "Custom TV banner (PNG)",
+        description = "Optional. Enter a local .png path (e.g. /storage/emulated/0/Download/banner.png) or a direct https:// PNG URL. Recommended: 16:9 320x180 or 640x360 .png. Leave blank to keep the default BirdyTV banner.",
         required = false,
     )
 
