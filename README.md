@@ -83,6 +83,17 @@ All in-app features are configured from the **BirdyTV** section inside YouTube T
   - **Fix YouTube links** — Guided 2-step flow to redirect `youtube.com` and `youtu.be` links to BirdyTV (opens Android 12+ Open-by-default settings directly, or triggers Android TV's native *"Open with → BirdyTV → Always"* picker).
   - **Version & Credits** — Displays the current BirdyTV version, YouTube TV version, and acknowledgments.
 
+## 🎨 Custom Branding (Icon & TV Banner)
+
+You can customize the app name, launcher icon, and Android TV banner directly in **Morphe Manager**:
+
+1. Create a folder on your device (e.g., `Download/BirdyBranding`) and place your `.png` image(s) inside:
+   - **`icon.png`** — Square app icon (recommended: `512×512` `.png`).
+   - **`banner.png`** — 16:9 Android TV home-screen banner (recommended: `320×180` or `640×360` `.png`).
+2. In **Morphe Manager**, select **YouTube for Android TV** → **Select patches** → tap the **⚙️ gear icon** next to **Custom branding**.
+3. Pick your folder for **Custom app icon (PNG)** and/or **Custom TV banner (PNG)** — you can pick the same folder for both, or paste a direct `.png` file path or `https://...png` URL instead. Leave either field blank to keep BirdyTV's default artwork.
+4. Save your options and tap **Patch**.
+
 ## 🩹 Patches
 
 <!-- PATCHES_START EXPANDED -->

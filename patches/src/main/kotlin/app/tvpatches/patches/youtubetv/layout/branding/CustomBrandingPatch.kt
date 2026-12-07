@@ -43,14 +43,61 @@ internal object HideSplashScreenFingerprint : Fingerprint(
 private fun appName(): String =
     (customBrandingPatch.options["appName"].value as String?)?.trim()?.ifEmpty { null } ?: DEFAULT_APP_NAME
 
-private fun resolveLocalImageFile(rawPath: String): File? {
+private fun findPngInDirectory(dir: File, isBanner: Boolean): File? {
+    val preferredNames = if (isBanner) {
+        listOf(
+            "banner.png",
+            "app_banner.png",
+            "tv_banner.png",
+            "drawable-xhdpi/app_banner.png",
+            "drawable/app_banner.png",
+        )
+    } else {
+        listOf(
+            "icon.png",
+            "ic_launcher.png",
+            "app_icon.png",
+            "logo.png",
+            "mipmap-xxxhdpi/ic_launcher.png",
+            "mipmap-xxhdpi/ic_launcher.png",
+            "mipmap-xhdpi/ic_launcher.png",
+            "mipmap-hdpi/ic_launcher.png",
+        )
+    }
+
+    for (rel in preferredNames) {
+        val candidate = File(dir, rel)
+        if (candidate.exists() && candidate.isFile) return candidate
+    }
+
+    val pngs = dir.listFiles()
+        ?.filter { it.isFile && it.name.endsWith(".png", ignoreCase = true) }
+        ?.sortedBy { it.name.lowercase() }
+        .orEmpty()
+
+    if (pngs.isEmpty()) return null
+    if (isBanner) {
+        pngs.firstOrNull { it.name.contains("banner", ignoreCase = true) }?.let { return it }
+    } else {
+        pngs.firstOrNull { !it.name.contains("banner", ignoreCase = true) }?.let { return it }
+    }
+    return pngs.first()
+}
+
+private fun resolveLocalImageFile(rawPath: String, isBanner: Boolean): File? {
     val cleaned = rawPath.removePrefix("file://").trim()
     val candidates = listOf(
         File(cleaned),
         File("/storage/emulated/0/" + cleaned.removePrefix("/")),
         File("/sdcard/" + cleaned.removePrefix("/")),
     )
-    return candidates.firstOrNull { it.exists() && it.isFile }
+    for (candidate in candidates) {
+        if (candidate.exists() && candidate.isFile) return candidate
+        if (candidate.exists() && candidate.isDirectory) {
+            findPngInDirectory(candidate, isBanner)?.let { return it }
+        }
+    }
+    return null
 }
 
 private fun readCustomPng(optionKey: String): ByteArray? {
@@ -60,6 +107,7 @@ private fun readCustomPng(optionKey: String): ByteArray? {
         ?.ifEmpty { null }
         ?: return null
 
+    val isBanner = optionKey.contains("banner", ignoreCase = true)
     val bytes = if (raw.startsWith("http://", ignoreCase = true) || raw.startsWith("https://", ignoreCase = true)) {
         val conn = (URL(raw).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
@@ -77,10 +125,11 @@ private fun readCustomPng(optionKey: String): ByteArray? {
             conn.disconnect()
         }
     } else {
-        val file = resolveLocalImageFile(raw)
+        val file = resolveLocalImageFile(raw, isBanner)
             ?: throw IllegalArgumentException(
                 "Custom branding PNG not found for '$optionKey': $raw. " +
-                    "Use a full path like /storage/emulated/0/Download/image.png or a direct https:// PNG URL."
+                    "Pick a folder containing ${if (isBanner) "banner.png" else "icon.png"} (or any .png), " +
+                    "or enter a direct .png file path or https:// PNG URL."
             )
         file.readBytes()
     }
@@ -251,7 +300,7 @@ val customBrandingPatch = bytecodePatch(
         key = "customIcon",
         default = "",
         title = "Custom app icon (PNG)",
-        description = "Optional. Enter a local .png path (e.g. /storage/emulated/0/Download/icon.png) or a direct https:// PNG URL. Recommended: square 512x512 .png. Leave blank to keep the default BirdyTV icon.",
+        description = "Optional. Pick a folder containing icon.png (or any .png file), or enter a direct .png file path or https:// PNG URL. Recommended: square 512x512 .png. Leave blank to keep the default BirdyTV icon.",
         required = false,
     )
 
@@ -259,7 +308,7 @@ val customBrandingPatch = bytecodePatch(
         key = "customBanner",
         default = "",
         title = "Custom TV banner (PNG)",
-        description = "Optional. Enter a local .png path (e.g. /storage/emulated/0/Download/banner.png) or a direct https:// PNG URL. Recommended: 16:9 320x180 or 640x360 .png. Leave blank to keep the default BirdyTV banner.",
+        description = "Optional. Pick a folder containing banner.png (or any .png file), or enter a direct .png file path or https:// PNG URL. Recommended: 16:9 320x180 or 640x360 .png. Leave blank to keep the default BirdyTV banner.",
         required = false,
     )
 
