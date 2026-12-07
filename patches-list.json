@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.7.2",
+  "version": "2.7.3",
   "patches": [
     {
       "name": "BirdyTV settings and scripts",
@@ -318,7 +318,7 @@
     {
       "name": "GmsCore support",
       "description": "Redirects the app's Google Play Services calls to GmsCore (MicroG-RE) and prompts to install MicroG-RE if missing. Optional: without this patch, Change package name still prevents Google Play Services crashes so you can sign in via QR code with no MicroG popup.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

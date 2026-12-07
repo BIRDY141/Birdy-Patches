@@ -1,3 +1,9 @@
+## [2.7.3](https://github.com/BIRDY141/Birdy-Patches/compare/v2.7.2...v2.7.3) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **GmsCore support:** make GmsCore support opt-in by default so standard patching runs without MicroG popup ([0459757](https://github.com/BIRDY141/Birdy-Patches/commit/0459757f40b01d9b5136858744867c41c943db9d))
+
 ## [2.7.2](https://github.com/BIRDY141/Birdy-Patches/compare/v2.7.1...v2.7.2) (2026-12-07)
 
 ### 🐛 Bug Fixes
