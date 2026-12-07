@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "patches": [
     {
       "name": "BirdyTV settings and scripts",
@@ -178,6 +178,24 @@
           "values": {
             "BirdyTV": "BirdyTV"
           }
+        },
+        {
+          "key": "customIcon",
+          "title": "Custom app icon (PNG path)",
+          "description": "Path to a local .png image to use as the app launcher icon. Leave blank to keep the default BirdyTV icon.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "customBanner",
+          "title": "Custom TV banner (PNG path)",
+          "description": "Path to a local .png image (recommended 320x180) to use as the Android TV launcher banner. Leave blank to keep the default BirdyTV banner.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
         }
       ]
     },
