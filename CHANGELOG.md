@@ -1,3 +1,9 @@
+## [2.7.2](https://github.com/BIRDY141/Birdy-Patches/compare/v2.7.1...v2.7.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **Custom branding:** support folder picker selection in Morphe Manager and document setup steps ([3ae5355](https://github.com/BIRDY141/Birdy-Patches/commit/3ae5355503c21c3043fa3c206ac1a5cebc3530ce))
+
 ## [2.7.1](https://github.com/BIRDY141/Birdy-Patches/compare/v2.7.0...v2.7.1) (2026-12-07)
 
 ### 🐛 Bug Fixes
