@@ -79,7 +79,7 @@ All in-app features are configured from the **BirdyTV** section inside YouTube T
   - **Replace titles & thumbnails** — Replace clickbait titles and thumbnails with community-submitted DeArrow entries (off by default), with optional title cleanup and indicator icons.
 
 - **About**
-  - **Language** — Switch the BirdyTV interface language (`Default (System)`, English, Español, Français, العربية).
+  - **Language** — Switch the BirdyTV interface language (`Default (System)`, English, Español, Français, Русский, العربية).
   - **Fix YouTube links** — Guided 2-step flow to redirect `youtube.com` and `youtu.be` links to BirdyTV (opens Android 12+ Open-by-default settings directly, or triggers Android TV's native *"Open with → BirdyTV → Always"* picker).
   - **Version & Credits** — Displays the current BirdyTV version, YouTube TV version, and acknowledgments.
 
