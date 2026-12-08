@@ -250,7 +250,12 @@ test('dislike count formatting and accessibility follow the current language', (
 });
 
 test('SponsorBlock keeps skipping behavior and translates the visible notice', () => {
-    for (const [language, prefix, label] of [['en', 'Skipped: ', 'sponsorship'], ['es', 'Se omitió: ', 'patrocinio'], ['ar', catalogs.ar['sponsor.skipped'], catalogs.ar['sponsor.sponsor.label']], ['ru', 'Пропущено: ', 'спонсорская реклама']]) {
+    for (const [language, prefix, label] of [
+        ['en', 'Skipped: ', 'sponsorship'],
+        ['es', 'Se omitió: ', 'patrocinio'],
+        ['ar', catalogs.ar['sponsor.skipped'], catalogs.ar['sponsor.sponsor.label']],
+        ['ru', catalogs.ru['sponsor.skipped'], catalogs.ru['sponsor.sponsor.label']]
+    ]) {
         const p = page(language);
         const video = { paused: false, duration: 300, currentTime: 22 };
         const body = { children: [], appendChild(node) { this.children.push(node); node.parentNode = this; } };
