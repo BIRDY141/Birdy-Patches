@@ -301,6 +301,8 @@
   "aislist.warnlist.summary": "Also include medium-confidence AI channels from the AiSList warnlist.",
   "captions.enabled_default.title": "Force captions",
   "captions.enabled_default.summary": "Off: hide captions on every new video unless toggled on. On: enable captions on every new video unless turned off.",
+  "ui.skip_picker_on_exit.title": "Skip account picker on exit",
+  "ui.skip_picker_on_exit.summary": "Pressing Back on the sidebar closes the app right away instead of showing the account picker.",
   "ui.disable_hover_autoplay.title": "Disable hover autoplay",
   "ui.disable_hover_autoplay.summary": "Stop videos from auto-playing inline previews when highlighted in feeds.",
   "hub.tab.aislist": "AiSList",

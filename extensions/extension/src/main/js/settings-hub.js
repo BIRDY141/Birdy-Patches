@@ -1373,6 +1373,12 @@
                 }
             ));
             appendRow(frag, createToggleRow(
+                t("ui.skip_picker_on_exit.title"),
+                t("ui.skip_picker_on_exit.summary"),
+                "YOUTV_SKIP_PICKER_ON_EXIT",
+                true
+            ));
+            appendRow(frag, createToggleRow(
                 t("subs.search.setting_title"),
                 t("subs.search.setting_summary"),
                 "YOUTV_PLAYER_SUB_SEARCH",
