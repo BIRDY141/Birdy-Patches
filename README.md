@@ -170,6 +170,7 @@ All in-app features are configured from **Settings → BirdyTV Settings** inside
 <summary><strong>🧰 Miscellaneous</strong></summary>
 
 - **Launch on specific tab** — Choose which tab BirdyTV opens to on startup (*Home*, *Subscriptions*, *Library*, *Search*, *Gaming*, *Music*, *News*, *Sports*, *Podcasts*, *Movies*).
+- **Skip account picker on exit** — Pressing Back on the sidebar closes the app right away instead of showing the account picker (on by default).
 - **Subscriptions channel search** — Adds a **Search channels** entry above *All* in Subscriptions with a built-in TV keyboard for instant channel filtering.
 - **Disable hover autoplay** — Stop videos from auto-playing previews when focused.
 - **Play in the background** — Keep audio playing after pressing Home or switching apps (works on low-RAM Android TVs and Android 9/Amlogic).

@@ -301,6 +301,8 @@
   "aislist.warnlist.summary": "Inclut également les chaînes à probabilité moyenne de la liste d'avertissement AiSList.",
   "captions.enabled_default.title": "Forcer les sous-titres",
   "captions.enabled_default.summary": "Désactivé : masque les sous-titres sur chaque nouvelle vidéo sauf activation manuelle. Activé : active les sous-titres sur chaque nouvelle vidéo.",
+  "ui.skip_picker_on_exit.title": "Ignorer le choix du compte à la fermeture",
+  "ui.skip_picker_on_exit.summary": "Appuyer sur Retour dans la barre latérale ferme directement l'application au lieu d'afficher le choix du compte.",
   "ui.disable_hover_autoplay.title": "Désactiver la lecture au survol",
   "ui.disable_hover_autoplay.summary": "Empêche la lecture automatique de l'aperçu lorsqu'une vidéo est sélectionnée.",
   "hub.tab.aislist": "AiSList",

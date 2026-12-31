@@ -301,6 +301,8 @@
   "aislist.warnlist.summary": "Incluye también canales con probabilidad media de IA de la lista de aviso.",
   "captions.enabled_default.title": "Forzar subtítulos",
   "captions.enabled_default.summary": "Desactivado: oculta los subtítulos en cada video nuevo salvo que los actives. Activado: los activa en cada video nuevo.",
+  "ui.skip_picker_on_exit.title": "Omitir selector de cuentas al salir",
+  "ui.skip_picker_on_exit.summary": "Al pulsar Atrás en la barra lateral, la app se cierra directamente en lugar de mostrar el selector de cuentas.",
   "ui.disable_hover_autoplay.title": "Desactivar reproducción al enfocar",
   "ui.disable_hover_autoplay.summary": "Evita que los videos se reproduzcan solos al seleccionarlos en las listas.",
   "hub.tab.aislist": "AiSList",

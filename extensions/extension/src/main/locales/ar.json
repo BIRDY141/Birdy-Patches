@@ -301,6 +301,8 @@
   "aislist.warnlist.summary": "تضمين القنوات ذات الاحتمالية المتوسطة من قائمة التحذير أيضاً.",
   "captions.enabled_default.title": "فرض الترجمة",
   "captions.enabled_default.summary": "إيقاف: إخفاء الترجمة في كل فيديو جديد ما لم تقم بتشغيلها. تشغيل: تفعيل الترجمة في كل فيديو جديد ما لم تقم بإيقافها.",
+  "ui.skip_picker_on_exit.title": "تخطي اختيار الحساب عند الخروج",
+  "ui.skip_picker_on_exit.summary": "الضغط على زر الرجوع في الشريط الجانبي يغلق التطبيق مباشرة بدلاً من عرض شاشة اختيار الحساب.",
   "ui.disable_hover_autoplay.title": "إيقاف التشغيل التلقائي عند التحديد",
   "ui.disable_hover_autoplay.summary": "منع تشغيل المعاينة التلقائية للفيديوهات عند الوقوف عليها في القوائم.",
   "hub.tab.aislist": "AiSList",
